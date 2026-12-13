@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黑與白：真相還原度 100% — 封面、捲宗讀取、大廳與打字機</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="game-stage" id="gameStage">
+    <!-- 一、遊戲封面：{開始封面} + 文本：點擊任意處開始（無獨立按鈕） -->
+    <section
+      class="cover-screen"
+      id="coverScreen"
+      role="button"
+      tabindex="0"
+      aria-label="點擊任意處開始遊戲"
+    >
+      <header class="cover-header">
+        <div class="cover-tag" id="coverAssetTag">圖片：開始封面</div>
+        <p class="cover-subtitle">「當無數雙手選擇守住底線，暗夜之中便有了 100% 的光亮。」</p>
+      </header>
+
+      <div class="cover-prompt" id="startPrompt">點擊任意處開始</div>
+    </section>
+
+    <!-- 過場與檔案讀取：點擊畫面任一處觸發「捲宗翻開」並執行讀取 -->
+    <div class="dossier-transition" id="dossierTransition" aria-hidden="true">
+      <div class="dossier-folder">
+        <div class="dossier-base">
+          <span class="dossier-stamp">DOSSIER // LOADING</span>
+          <h2>卷宗翻開中・讀取檔案</h2>
+          <p id="loadingMessage">正在讀取大廳畫面與卷宗資料...</p>
+          <div class="loading-bar-wrap">
+            <div class="loading-bar-fill" id="loadingBarFill"></div>
+          </div>
+          <div class="loading-detail" id="loadingDetail">等待啟動讀取...</div>
+        </div>
+
+        <div class="dossier-cover-flap">
+          <div class="flap-label">TRANSITION // DOSSIER UNFOLD</div>
+          <div class="flap-center">
+            <p>機密卷宗・真相還原</p>
+          </div>
+          <div class="flap-label">CLICK ANYWHERE TRIGGERED</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 二、大廳畫面：{大廳背景}（長方形打字機觸發區 + 右側上下偏中徽章櫃） -->
+    <section class="lobby-screen" id="lobbyScreen" aria-label="遊戲大廳">
+      <div
+        class="typewriter-hotspot"
+        id="lobbyTypewriterHotspot"
+        role="button"
+        tabindex="0"
+        aria-label="大廳打字機區域"
+        title="點擊進入打字機頁面"
+      ></div>
+
+      <div
+        class="badge-cabinet-hotspot"
+        id="lobbyBadgeCabinetHotspot"
+        role="button"
+        tabindex="0"
+        aria-label="大廳右側徽章櫃區域"
+        title="點擊進入徽章展示櫃"
+      ></div>
+    </section>
+
+    <!-- 二-B、徽章展示櫃頁面：正視櫃子背景（cabinet-front.jpg） -->
+    <section class="cabinet-screen" id="cabinetScreen" aria-label="徽章展示櫃">
+      <button
+        type="button"
+        class="cabinet-return-lobby-btn"
+        id="cabinetReturnLobbyBtn"
+        aria-label="返回大廳"
+      >
+        返回大廳
+      </button>
+
+      <div
+        class="cabinet-hotspot"
+        data-badge-index="0"
+        data-badge-slug="timely-awakening"
+        role="button"
+        tabindex="0"
+        aria-label="及時醒悟"
+      ></div>
+      <div
+        class="cabinet-hotspot"
+        data-badge-index="1"
+        data-badge-slug="false-cleverness"
+        role="button"
+        tabindex="0"
+        aria-label="自作聰明"
+      ></div>
+      <div
+        class="cabinet-hotspot"
+        data-badge-index="2"
+        data-badge-slug="no-escape"
+        role="button"
+        tabindex="0"
+        aria-label="法網難逃"
+      ></div>
+
+      <!-- 「自作聰明」等比不變形檢視層 -->
+      <div
+        class="false-cleverness-fullbg-layer"
+        id="falseClevernessFullbgLayer"
+        aria-hidden="true"
+      >
+        <div class="false-cleverness-photo-box" id="falseClevernessPhotoBox">
+          <div
+            class="false-cleverness-confirm-hotspot"
+            id="falseClevernessConfirmBtn"
+            role="button"
+            tabindex="0"
+            aria-label="確認並返回"
+            title="確認"
+          ></div>
+        </div>
+      </div>
+
+      <!-- 徽章放大檢視與含義面板 -->
+      <div class="badge-inspect-backdrop" id="badgeInspectBackdrop" aria-hidden="true">
+        <div class="badge-detail-frame" id="badgeInspectStage">
+          <div class="badge-detail-header" id="badgeDetailHeader">徽章檔案檢視</div>
+
+          <div class="badge-inspect-stage">
+            <div class="badge-pip-card" id="badgePipCard">
+              <div class="badge-inspect-enlarged" id="badgeInspectEnlarged"></div>
+              <div class="badge-preview-name" id="badgePreviewName"></div>
+            </div>
+
+            <aside class="badge-detail-panel" aria-live="polite">
+              <div class="badge-cipher-status" id="badgeCipherStatus">CIPHER // DECODING...</div>
+              <div class="badge-detail-category" id="badgeDetailCategory"></div>
+              <h2 class="badge-detail-title" id="badgeDetailTitle"></h2>
+              <div class="badge-detail-label">徽章含義</div>
+              <p class="badge-detail-meaning" id="badgeDetailMeaning"></p>
+            </aside>
+          </div>
+
+          <div class="badge-detail-actions">
+            <button
+              type="button"
+              class="cabinet-back-btn"
+              id="returnCabinetBtn"
+              aria-label="返回展示櫃"
+            >
+              返回展示櫃
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 閉眼／眨眼停頓／睜眼 遮罩 -->
+    <div class="eyelid-transition" id="eyelidTransition" aria-hidden="true">
+      <div class="eyelid-top"></div>
+      <div class="eyelid-bottom"></div>
+    </div>
+
+    <!-- 三、打字機頁面：typewriter -->
+    <section class="typewriter-page" id="typewriter" aria-label="打字機頁面">
+      <button
+        type="button"
+        class="tw-return-lobby-btn"
+        id="twReturnLobbyBtn"
+        aria-label="返回大廳"
+      >
+        返回大廳
+      </button>
+
+      <!-- 左半邊（42.5%）：底圖裁切區 -->
+      <div class="tw-left-half" id="twLeftHalf">
+        <div class="tw-bg-slice" aria-hidden="true"></div>
+      </div>
+
+      <!-- 顯示框與 12 個按鍵圈選區 -->
+      <div class="tw-display-box" id="twDisplayBox">
+        <div class="tw-digits-slots" id="twDigitsSlots">
+          <span class="tw-digit-slot"></span>
+          <span class="tw-digit-slot"></span>
+          <span class="tw-digit-slot"></span>
+          <span class="tw-digit-slot"></span>
+          <span class="tw-digit-slot"></span>
+          <span class="tw-digit-slot"></span>
+          <span class="tw-digit-slot"></span>
+          <span class="tw-digit-slot"></span>
+        </div>
+        <span class="tw-status-tag" id="twStatusTag">typing</span>
+      </div>
+
+      <!-- 第 1 列：1, 2, 3 -->
+      <div class="tw-key-box" data-key="1" style="left: 10.5%; top: 29.8%;" title="1"></div>
+      <div class="tw-key-box" data-key="2" style="left: 21%; top: 29.8%;" title="2"></div>
+      <div class="tw-key-box" data-key="3" style="left: 31.5%; top: 29.8%;" title="3"></div>
+
+      <!-- 第 2 列：4, 5, 6 -->
+      <div class="tw-key-box" data-key="4" style="left: 10.5%; top: 46.6%;" title="4"></div>
+      <div class="tw-key-box" data-key="5" style="left: 21%; top: 46.6%;" title="5"></div>
+      <div class="tw-key-box" data-key="6" style="left: 31.5%; top: 46.6%;" title="6"></div>
+
+      <!-- 第 3 列：7, 8, 9 -->
+      <div class="tw-key-box" data-key="7" style="left: 10.5%; top: 63.5%;" title="7"></div>
+      <div class="tw-key-box" data-key="8" style="left: 21%; top: 63.5%;" title="8"></div>
+      <div class="tw-key-box" data-key="9" style="left: 31.5%; top: 63.5%;" title="9"></div>
+
+      <!-- 第 4 列：刪除, 0, 確認 -->
+      <div class="tw-key-box" data-key="DELETE" style="left: 10.5%; top: 77.5%;" title="刪除"></div>
+      <div class="tw-key-box" data-key="0" style="left: 21%; top: 77.5%;" title="0"></div>
+      <div class="tw-key-box" data-key="CONFIRM" style="left: 31.5%; top: 77.5%;" title="確認"></div>
+
+      <!-- 右半邊（57.5%）：純文本區 -->
+      <div class="tw-right-half" id="twRightHalf">
+        <div class="tw-bg-slice" aria-hidden="true"></div>
+
+        <div class="tw-paper-scroll" id="twPaperScroll">
+          <div id="twTypedText"></div>
+          <div class="tw-result-line" id="twResultLine"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const ASSETS = {
+        coverLabel: "開始封面",
+        coverSrc: "./start-cover.jpg",
+        lobbyLabel: "大廳背景",
+        lobbySrc: "./lobby-bg.jpg",
+        cabinetLabel: "正視櫃子",
+        cabinetSrc: "./cabinet-front.jpg",
+        pipSrc: "./badge-false-cleverness-pip.jpg",
+        typewriterLabel: "打字機頁面",
+        typewriterSrc: "./typewriter.jpg"
+      };
+
+      const BADGES = [
+        {
+          id: "badge-timely-awakening",
+          slug: "timely-awakening",
+          fileName: "badge-timely-awakening.jpg",
+          src: "./badge-timely-awakening.jpg",
+          name: "及時醒悟",
+          category: "普通徽章",
+          meaning: "一般徽章說明：此徽章目前以普通模式呈現，詳細內容尚未實裝。"
+        },
+        {
+          id: "badge-false-cleverness",
+          slug: "false-cleverness",
+          fileName: "badge-false-cleverness.jpg",
+          src: "./badge-false-cleverness.jpg",
+          name: "自作聰明",
+          category: "劇情／市民／調查員",
+          meaning:
+            "再巧妙的隱瞞與藏匿，在多方查證與紀錄比對下終究會被揭破；所有掩飾皆是徒勞，抱持僥倖心理只會淪為「掩耳盜鈴」。"
+        },
+        {
+          id: "badge-no-escape",
+          slug: "no-escape",
+          fileName: "badge-no-escape.jpg",
+          src: "./badge-no-escape.jpg",
+          name: "法網難逃",
+          category: "普通徽章",
+          meaning: "一般徽章說明：此徽章目前以普通模式呈現，詳細內容尚未實裝。"
+        }
+      ];
+
+      const CIPHER_GLYPHS = "0123456789#%*?!@&";
+      const MAX_DIGITS = 8;
+      // 進階解謎密鑰（8 位數）：由卷宗線索推導（首尾相加 9、偶數位遞減、不含重複首尾）
+      const TARGET_SEQUENCE = "73948216";
+      const MAX_WRONG_ATTEMPTS = 4;
+      const PUZZLE_TIME_LIMIT_SEC = 90;
+      const CHAR_INTERVAL_MS = 34;
+
+      const NOTEBOOK_SCROLL_TEXT =
+        "【機密卷宗・打字機解謎協議（進階模式）】\n" +
+        "限制條件：需在 90 秒內輸入 8 位解謎密鑰並按「確認」，累計錯誤達 4 次將觸發安全鎖定並重置。\n\n" +
+        "線索 01（首位與末位）：首碼為奇數「7」，末碼為偶數「6」，兩者之差為 1。\n" +
+        "線索 02（第 2 至第 4 位）：第 2 位是最小質數加 1（3）；第 3 位是單一位最大奇數（9）；第 4 位是兩者之差減 2（4）。\n" +
+        "線索 03（第 5 至第 7 位）：第 5 位為雙數「8」；第 6 位為其四分之一（2）；第 7 位為最小正整數（1）。\n" +
+        "線索 04（核對提醒）：輸入過程請仔細比對每位數字與線索邏輯，按「刪除」可退回上一位，按「確認」送出驗證。";
+
+      const UNFOLD_DURATION_MS = 1150;
+      const CABINET_CROSSFADE_MS = 480;
+      const EYELID_CLOSE_MS = 160;
+      const EYELID_BLINK_PAUSE_MS = 125;
+      const EYELID_OPEN_MS = 225;
+
+      const coverScreen = document.getElementById("coverScreen");
+      const dossierTransition = document.getElementById("dossierTransition");
+      const lobbyScreen = document.getElementById("lobbyScreen");
+      const lobbyTypewriterHotspot = document.getElementById("lobbyTypewriterHotspot");
+      const lobbyBadgeCabinetHotspot = document.getElementById("lobbyBadgeCabinetHotspot");
+
+      const cabinetScreen = document.getElementById("cabinetScreen");
+      const cabinetReturnLobbyBtn = document.getElementById("cabinetReturnLobbyBtn");
+      const cabinetHotspots = Array.from(document.querySelectorAll(".cabinet-hotspot"));
+      const falseClevernessFullbgLayer = document.getElementById("falseClevernessFullbgLayer");
+      const falseClevernessPhotoBox = document.getElementById("falseClevernessPhotoBox");
+      const falseClevernessConfirmBtn = document.getElementById("falseClevernessConfirmBtn");
+      const returnCabinetBtn = document.getElementById("returnCabinetBtn");
+      const badgeInspectBackdrop = document.getElementById("badgeInspectBackdrop");
+      const badgeInspectStage = document.getElementById("badgeInspectStage");
+      const badgeDetailHeader = document.getElementById("badgeDetailHeader");
+      const badgePipCard = document.getElementById("badgePipCard");
+      const badgeInspectEnlarged = document.getElementById("badgeInspectEnlarged");
+      const badgePreviewName = document.getElementById("badgePreviewName");
+      const badgeCipherStatus = document.getElementById("badgeCipherStatus");
+      const badgeDetailCategory = document.getElementById("badgeDetailCategory");
+      const badgeDetailTitle = document.getElementById("badgeDetailTitle");
+      const badgeDetailMeaning = document.getElementById("badgeDetailMeaning");
+      const eyelidTransition = document.getElementById("eyelidTransition");
+
+      const typewriterPage = document.getElementById("typewriter");
+      const twReturnLobbyBtn = document.getElementById("twReturnLobbyBtn");
+      const loadingBarFill = document.getElementById("loadingBarFill");
+      const loadingDetail = document.getElementById("loadingDetail");
+
+      const twDisplayBox = document.getElementById("twDisplayBox");
+      const twDigitSlots = Array.from(document.querySelectorAll("#twDigitsSlots .tw-digit-slot"));
+      const twStatusTag = document.getElementById("twStatusTag");
+      const twPaperScroll = document.getElementById("twPaperScroll");
+      const twTypedText = document.getElementById("twTypedText");
+      const twResultLine = document.getElementById("twResultLine");
+
+      let isRunning = false;
+      let isCabinetTransitioning = false;
+      let inspectedBadgeIndex = null;
+      let cipherTimerId = null;
+
+      let twState = "typing";
+      let rafId = null;
+      let startTimestamp = null;
+      let typedIndex = 0;
+      let enteredDigits = "";
+      let wrongAttempts = 0;
+      let remainingSeconds = PUZZLE_TIME_LIMIT_SEC;
+      let countdownTimerId = null;
+
+      function renderDigitsSlots() {
+        for (let i = 0; i < MAX_DIGITS; i++) {
+          twDigitSlots[i].textContent = enteredDigits[i] || "";
+        }
+      }
+
+      function formatCountdownTag(prefix) {
+        const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+        const secs = String(remainingSeconds % 60).padStart(2, "0");
+        return `${prefix} ${mins}:${secs}`;
+      }
+
+      function stopCountdownTimer() {
+        if (countdownTimerId !== null) {
+          window.clearInterval(countdownTimerId);
+          countdownTimerId = null;
+        }
+      }
+
+      function resetPuzzleSession(customMsg) {
+        enteredDigits = "";
+        wrongAttempts = 0;
+        remainingSeconds = PUZZLE_TIME_LIMIT_SEC;
+        twDisplayBox.classList.remove("is-alert");
+        renderDigitsSlots();
+        twResultLine.classList.remove("is-ok");
+        twResultLine.textContent =
+          customMsg ||
+          `解謎已重置：請在 ${PUZZLE_TIME_LIMIT_SEC} 秒內輸入 8 位密鑰（上限 ${MAX_WRONG_ATTEMPTS} 次錯誤）。`;
+      }
+
+      function startCountdownTimer() {
+        stopCountdownTimer();
+        countdownTimerId = window.setInterval(() => {
+          if (!typewriterPage.classList.contains("is-active") || twState === "verified") {
+            return;
+          }
+          remainingSeconds = Math.max(0, remainingSeconds - 1);
+          twStatusTag.textContent = formatCountdownTag(twState);
+
+          if (remainingSeconds <= 0) {
+            stopCountdownTimer();
+            twDisplayBox.classList.add("is-alert");
+            resetPuzzleSession("倒數計時歸零，安全機制已重置密鑰輸入！");
+            startCountdownTimer();
+          }
+        }, 1000);
+      }
+
+      function initCover() {
+        const testCover = new Image();
+        testCover.onload = () => {
+          coverScreen.style.backgroundImage = `url("${ASSETS.coverSrc}")`;
+        };
+        testCover.onerror = () => {
+          coverScreen.style.backgroundImage = "none";
+        };
+        testCover.src = ASSETS.coverSrc;
+      }
+
+      function loadLobbyAssetsAndState() {
+        return new Promise((resolve) => {
+          loadingBarFill.style.width = "35%";
+          loadingDetail.textContent = `正在讀取 ${ASSETS.lobbyLabel} (${ASSETS.lobbySrc})...`;
+
+          const img = new Image();
+          const finishLoad = () => {
+            loadingBarFill.style.width = "85%";
+            loadingDetail.textContent = "正在整理卷宗與大廳狀態...";
+
+            window.setTimeout(() => {
+              loadingBarFill.style.width = "100%";
+              loadingDetail.textContent = "讀取完成";
+              resolve();
+            }, 300);
+          };
+
+          img.onload = () => {
+            lobbyScreen.style.backgroundImage = `url("${ASSETS.lobbySrc}")`;
+            finishLoad();
+          };
+
+          img.onerror = () => {
+            lobbyScreen.style.backgroundImage = "none";
+            finishLoad();
+          };
+
+          img.src = ASSETS.lobbySrc;
+        });
+      }
+
+      function waitDossierUnfold() {
+        return new Promise((resolve) => {
+          dossierTransition.classList.add("is-active");
+          void dossierTransition.offsetWidth;
+          dossierTransition.classList.add("is-unfolding");
+
+          window.setTimeout(() => {
+            resolve();
+          }, UNFOLD_DURATION_MS);
+        });
+      }
+
+      async function handleStartClick() {
+        if (isRunning) return;
+        isRunning = true;
+
+        coverScreen.classList.add("is-hidden");
+
+        await Promise.all([
+          waitDossierUnfold(),
+          loadLobbyAssetsAndState()
+        ]);
+
+        dossierTransition.classList.remove("is-unfolding");
+        dossierTransition.classList.remove("is-active");
+        lobbyScreen.classList.add("is-entered");
+      }
+
+      function ensureCabinetBackground() {
+        if (cabinetScreen.dataset.bgLoaded) return;
+        cabinetScreen.dataset.bgLoaded = "1";
+        const img = new Image();
+        img.onload = () => {
+          cabinetScreen.style.backgroundImage = `url("${ASSETS.cabinetSrc}")`;
+        };
+        img.onerror = () => {
+          cabinetScreen.style.backgroundImage = "none";
+        };
+        img.src = ASSETS.cabinetSrc;
+
+        const pipImg = new Image();
+        pipImg.onload = () => {
+          badgePipCard.dataset.pipLoaded = "1";
+        };
+        pipImg.onerror = () => {
+          badgePipCard.dataset.pipLoaded = "0";
+        };
+        pipImg.src = ASSETS.pipSrc;
+      }
+
+      function stopCipherAnimation() {
+        if (cipherTimerId !== null) {
+          window.clearInterval(cipherTimerId);
+          cipherTimerId = null;
+        }
+      }
+
+      function playCipherMeaningEffect(fullMeaning) {
+        stopCipherAnimation();
+        const chars = Array.from(fullMeaning);
+        let revealedCount = 0;
+        badgeCipherStatus.textContent = "CIPHER // KEYSTROKE DECRYPTING";
+
+        cipherTimerId = window.setInterval(() => {
+          revealedCount = Math.min(chars.length, revealedCount + 2);
+          let output = "";
+
+          for (let i = 0; i < chars.length; i++) {
+            const ch = chars[i];
+            if (ch === "\n" || ch === " ") {
+              output += ch;
+            } else if (i < revealedCount) {
+              output += ch;
+            } else {
+              const glyphIdx = (i + revealedCount * 3) % CIPHER_GLYPHS.length;
+              output += CIPHER_GLYPHS[glyphIdx];
+            }
+          }
+
+          badgeDetailMeaning.textContent = output;
+
+          if (revealedCount >= chars.length) {
+            stopCipherAnimation();
+            badgeDetailMeaning.textContent = fullMeaning;
+            badgeCipherStatus.textContent = "CIPHER // VERIFIED 100%";
+          }
+        }, 28);
+      }
+
+      function openBadgeInspect(index) {
+        const badge = BADGES[index];
+        if (!badge) return;
+
+        const isFalseCleverness = badge.slug === "false-cleverness";
+        inspectedBadgeIndex = index;
+        cabinetScreen.classList.remove("is-shifting-up-right");
+
+        if (isFalseCleverness) {
+          stopCipherAnimation();
+          badgeInspectBackdrop.classList.remove("is-open");
+          badgeInspectBackdrop.setAttribute("aria-hidden", "true");
+          falseClevernessPhotoBox.style.backgroundImage = `url("${ASSETS.pipSrc}")`;
+          falseClevernessFullbgLayer.classList.add("is-open");
+          falseClevernessFullbgLayer.setAttribute("aria-hidden", "false");
+          return;
+        }
+
+        falseClevernessFullbgLayer.classList.remove("is-open");
+        falseClevernessFullbgLayer.setAttribute("aria-hidden", "true");
+        badgeInspectEnlarged.dataset.badgeSlug = badge.slug;
+        badgeInspectEnlarged.style.backgroundImage = `url("${badge.src}")`;
+        badgePreviewName.textContent = badge.name;
+        badgeDetailCategory.textContent = `分類：${badge.category}`;
+        badgeDetailTitle.textContent = badge.name;
+
+        stopCipherAnimation();
+        badgeDetailHeader.textContent = "徽章檔案檢視（普通）";
+        badgePipCard.classList.add("is-standard");
+        badgePipCard.style.backgroundImage = "none";
+        badgeCipherStatus.textContent = "STANDARD // NORMAL MODE";
+        badgeDetailMeaning.textContent = badge.meaning;
+
+        badgeInspectBackdrop.classList.add("is-open");
+        badgeInspectBackdrop.setAttribute("aria-hidden", "false");
+
+        void badgeInspectStage.offsetWidth;
+        badgeInspectStage.classList.remove("is-reanimating");
+        void badgeInspectStage.offsetWidth;
+        badgeInspectStage.classList.add("is-reanimating");
+      }
+
+      function resetBadgeInspectState() {
+        stopCipherAnimation();
+        inspectedBadgeIndex = null;
+        falseClevernessFullbgLayer.classList.remove("is-open");
+        falseClevernessFullbgLayer.setAttribute("aria-hidden", "true");
+        badgeInspectBackdrop.classList.remove("is-open");
+        badgeInspectBackdrop.setAttribute("aria-hidden", "true");
+        cabinetScreen.classList.remove("is-shifting-up-right");
+      }
+
+      function enterBadgeCabinet() {
+        if (isCabinetTransitioning) return;
+        isCabinetTransitioning = true;
+
+        ensureCabinetBackground();
+        resetBadgeInspectState();
+
+        cabinetScreen.classList.add("is-active");
+        cabinetScreen.classList.remove("is-visible");
+        lobbyScreen.classList.remove("is-hidden");
+
+        void cabinetScreen.offsetWidth;
+        lobbyScreen.classList.add("is-zooming-out");
+        cabinetScreen.classList.add("is-visible");
+
+        window.setTimeout(() => {
+          lobbyScreen.classList.add("is-hidden");
+          lobbyScreen.classList.remove("is-zooming-out");
+          isCabinetTransitioning = false;
+        }, CABINET_CROSSFADE_MS);
+      }
+
+      function returnToLobbyFromCabinet() {
+        if (isCabinetTransitioning) return;
+        isCabinetTransitioning = true;
+
+        resetBadgeInspectState();
+        cabinetScreen.classList.remove("is-visible");
+        cabinetScreen.classList.remove("is-active");
+        lobbyScreen.classList.remove("is-hidden");
+        lobbyScreen.classList.remove("is-zooming-out");
+        lobbyScreen.classList.add("is-entered");
+        isCabinetTransitioning = false;
+      }
+
+      function handleReturnToCabinetClick() {
+        if (isCabinetTransitioning || !cabinetScreen.classList.contains("is-active")) return;
+        isCabinetTransitioning = true;
+
+        cabinetScreen.classList.add("is-shifting-up-right");
+        eyelidTransition.classList.add("is-active");
+        eyelidTransition.classList.remove("is-opening");
+        void eyelidTransition.offsetWidth;
+        eyelidTransition.classList.add("is-closed");
+
+        window.setTimeout(() => {
+          resetBadgeInspectState();
+          cabinetScreen.scrollTop = 0;
+        }, EYELID_CLOSE_MS);
+
+        window.setTimeout(() => {
+          eyelidTransition.classList.remove("is-closed");
+          eyelidTransition.classList.add("is-opening");
+
+          window.setTimeout(() => {
+            eyelidTransition.classList.remove("is-opening");
+            eyelidTransition.classList.remove("is-active");
+            isCabinetTransitioning = false;
+          }, EYELID_OPEN_MS);
+        }, EYELID_CLOSE_MS + EYELID_BLINK_PAUSE_MS);
+      }
+
+      function setTwState(nextState) {
+        twState = nextState;
+        twStatusTag.textContent = formatCountdownTag(nextState);
+      }
+
+      function renderTwPaper() {
+        twTypedText.textContent = NOTEBOOK_SCROLL_TEXT.slice(0, typedIndex);
+        const cursor = document.createElement("span");
+        cursor.className = "tw-cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        twTypedText.appendChild(cursor);
+        twPaperScroll.scrollTop = twPaperScroll.scrollHeight;
+      }
+
+      function stopTwRaf() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function stepTwTyping(timestamp) {
+        if (startTimestamp === null) {
+          startTimestamp = timestamp;
+        }
+        const elapsed = timestamp - startTimestamp;
+        const nextIdx = Math.min(
+          NOTEBOOK_SCROLL_TEXT.length,
+          Math.floor(elapsed / CHAR_INTERVAL_MS)
+        );
+
+        if (nextIdx !== typedIndex) {
+          typedIndex = nextIdx;
+          renderTwPaper();
+        }
+
+        if (typedIndex >= NOTEBOOK_SCROLL_TEXT.length) {
+          stopTwRaf();
+          setTwState("waiting_input");
+          return;
+        }
+
+        rafId = requestAnimationFrame(stepTwTyping);
+      }
+
+      function startTwTyping() {
+        stopTwRaf();
+        typedIndex = 0;
+        startTimestamp = null;
+        setTwState("typing");
+        renderTwPaper();
+        rafId = requestAnimationFrame(stepTwTyping);
+      }
+
+      function enterTypewriterPage() {
+        lobbyScreen.classList.add("is-hidden");
+        typewriterPage.classList.add("is-active");
+        wrongAttempts = 0;
+        remainingSeconds = PUZZLE_TIME_LIMIT_SEC;
+        enteredDigits = "";
+        twDisplayBox.classList.remove("is-alert");
+        renderDigitsSlots();
+        twResultLine.textContent = `請依據右側卷宗線索輸入 8 位密鑰（剩餘 ${MAX_WRONG_ATTEMPTS} 次試錯機會）。`;
+        twResultLine.classList.remove("is-ok");
+        startTwTyping();
+        startCountdownTimer();
+      }
+
+      function returnToLobbyFromTypewriter() {
+        stopTwRaf();
+        stopCountdownTimer();
+        typewriterPage.classList.remove("is-active");
+        lobbyScreen.classList.remove("is-hidden");
+        lobbyScreen.classList.remove("is-zooming-out");
+        lobbyScreen.classList.add("is-entered");
+      }
+
+      function handleKeyPress(key) {
+        if (!typewriterPage.classList.contains("is-active")) return;
+
+        if (twState === "typing") {
+          stopTwRaf();
+          typedIndex = NOTEBOOK_SCROLL_TEXT.length;
+          renderTwPaper();
+          setTwState("waiting_input");
+        }
+
+        twDisplayBox.classList.remove("is-alert");
+        twResultLine.classList.remove("is-ok");
+
+        if (key === "DELETE") {
+          enteredDigits = enteredDigits.slice(0, -1);
+          renderDigitsSlots();
+          twResultLine.textContent = `已刪除一位，目前輸入「${enteredDigits || "空"}」。`;
+          return;
+        }
+
+        if (key === "CONFIRM") {
+          if (enteredDigits === TARGET_SEQUENCE) {
+            stopCountdownTimer();
+            setTwState("verified");
+            twResultLine.textContent = "密鑰比對 100% 吻合，機密卷宗驗證通過！";
+            twResultLine.classList.add("is-ok");
+          } else {
+            wrongAttempts += 1;
+            const leftAttempts = MAX_WRONG_ATTEMPTS - wrongAttempts;
+            twDisplayBox.classList.add("is-alert");
+
+            if (leftAttempts <= 0) {
+              resetPuzzleSession("錯誤達上限 4 次，安全鎖定已清空輸入並重新計時！");
+            } else {
+              let matchedCount = 0;
+              for (let i = 0; i < Math.min(enteredDigits.length, TARGET_SEQUENCE.length); i++) {
+                if (enteredDigits[i] === TARGET_SEQUENCE[i]) matchedCount += 1;
+              }
+              enteredDigits = "";
+              renderDigitsSlots();
+              twResultLine.textContent = `驗證失敗（同位命中 ${matchedCount}/8 位），剩餘 ${leftAttempts} 次機會。`;
+            }
+          }
+          return;
+        }
+
+        if (/^[0-9]$/.test(key)) {
+          if (enteredDigits.length >= MAX_DIGITS) {
+            twResultLine.textContent = `已達 ${MAX_DIGITS} 位上限，請按「確認」驗證或按「刪除」修改。`;
+            return;
+          }
+          enteredDigits += key;
+          renderDigitsSlots();
+          twResultLine.textContent = `已輸入 ${enteredDigits.length}/${MAX_DIGITS} 位數字。`;
+        }
+      }
+
+      initCover();
+
+      coverScreen.addEventListener("click", handleStartClick);
+      coverScreen.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleStartClick();
+        }
+      });
+
+      lobbyTypewriterHotspot.addEventListener("click", enterTypewriterPage);
+      lobbyTypewriterHotspot.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          enterTypewriterPage();
+        }
+      });
+
+      lobbyBadgeCabinetHotspot.addEventListener("click", enterBadgeCabinet);
+      lobbyBadgeCabinetHotspot.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          enterBadgeCabinet();
+        }
+      });
+
+      cabinetReturnLobbyBtn.addEventListener("click", returnToLobbyFromCabinet);
+
+      cabinetHotspots.forEach((hotspot) => {
+        const idx = Number(hotspot.getAttribute("data-badge-index"));
+        hotspot.addEventListener("click", () => openBadgeInspect(idx));
+        hotspot.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openBadgeInspect(idx);
+          }
+        });
+      });
+
+      falseClevernessConfirmBtn.addEventListener("click", handleReturnToCabinetClick);
+      falseClevernessConfirmBtn.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleReturnToCabinetClick();
+        }
+      });
+
+      returnCabinetBtn.addEventListener("click", handleReturnToCabinetClick);
+      twReturnLobbyBtn.addEventListener("click", returnToLobbyFromTypewriter);
+
+      document.querySelectorAll(".tw-key-box").forEach((box) => {
+        box.addEventListener("click", () => {
+          const key = box.getAttribute("data-key");
+          box.classList.add("is-hit");
+          window.setTimeout(() => box.classList.remove("is-hit"), 120);
+          handleKeyPress(key);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
