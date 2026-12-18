@@ -4,13 +4,13 @@
   --paper-light: #f4f1ea;
   --paper-dark: #e6dfd1;
   --paper-aged: #d5cbb8;
-  --ink-black: #141416;
+  --ink-black: #171411;
   --ink-charcoal: #252428;
   --ink-muted: #5c5852;
-  --accent-crimson: #a81c1c;
+  --accent-crimson: #c62828;
   --accent-crimson-glow: rgba(168, 28, 28, 0.48);
-  --accent-green: #1f7843;
-  --brass-light: #e0b57c;
+  --accent-green: #1b5e20;
+  --brass-light: #e8be7c;
   --brass-mid: #9c7142;
   --brass-dark: #432c16;
   --amber-glow: rgba(255, 224, 145, 0.42);
@@ -56,7 +56,6 @@ body {
   transform-style: preserve-3d;
 }
 
-/* 專業級暗房掃描線 + 膠卷顆粒 + 深邃暗角 */
 .game-stage::before {
   content: "";
   position: fixed;
@@ -264,11 +263,11 @@ body {
 
 .dossier-stamp {
   position: relative;
-  border: 2px solid var(--accent-crimson);
+  border: 2px solid #a81c1c;
   box-shadow:
     inset 0 0 0 1px rgba(168, 28, 28, 0.45),
     0 0 22px var(--accent-crimson-glow);
-  color: var(--accent-crimson);
+  color: #a81c1c;
   font-weight: 700;
   letter-spacing: 0.24em;
   padding: 5px 16px;
@@ -306,7 +305,7 @@ body {
 .loading-bar-fill {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #2b2926 0%, var(--ink-black) 60%, var(--accent-crimson) 100%);
+  background: linear-gradient(90deg, #2b2926 0%, var(--ink-black) 60%, #a81c1c 100%);
   box-shadow: 0 0 12px rgba(168, 28, 28, 0.45);
   border-radius: 999px;
   transition: width 0.35s var(--transition-ease);
@@ -389,7 +388,7 @@ body {
 }
 
 /* =========================================
-   二、大廳畫面：{大廳背景}（無邊框熱區，僅保留游標與火花）
+   二、大廳畫面：{大廳背景}
    ========================================= */
 .lobby-screen {
   position: relative;
@@ -433,7 +432,6 @@ body {
   overflow: visible;
 }
 
-/* 火花粒子層（靠近 :hover 時燃起火花，無任何熱區邊框/光暈） */
 .typewriter-hotspot::before,
 .typewriter-hotspot::after,
 .badge-cabinet-hotspot::before,
@@ -537,7 +535,7 @@ body {
 }
 
 /* =========================================
-   二-B、徽章展示櫃頁面：左上角返回大廳 + 無邊框熱區（僅游標與火花）
+   二-B、徽章展示櫃頁面
    ========================================= */
 .cabinet-screen {
   display: none;
@@ -584,7 +582,6 @@ body {
   transform: scale(1.04) translate(8%, -8%);
 }
 
-/* 徽章櫃「返回大廳」按鈕：固定於左上角 */
 .cabinet-return-lobby-btn {
   position: absolute;
   top: 20px;
@@ -623,7 +620,6 @@ body {
   transform: translateY(1px);
 }
 
-/* 徽章熱區：取消任何外框/光暈，僅保留游標與火花 */
 .cabinet-hotspot {
   position: absolute;
   z-index: 10;
@@ -661,7 +657,6 @@ body {
   transform: none;
 }
 
-/* 「自作聰明」等比不變形檢視層、四周暗角與無邊框「確認」按鈕熱區 */
 .false-cleverness-fullbg-layer {
   display: none;
   position: fixed;
@@ -1082,7 +1077,7 @@ body {
 }
 
 /* =========================================
-   三、打字機頁面：typewriter（無邊框按鍵熱區，僅游標與火花）
+   三、打字機頁面：無外框黑字、精簡陰影、右移半至一字、單行少一字
    ========================================= */
 .typewriter-page {
   display: none;
@@ -1099,9 +1094,8 @@ body {
   display: block;
 }
 
-.typewriter-page *,
-.typewriter-page *::before,
-.typewriter-page *::after {
+.typewriter-page .tw-return-lobby-btn,
+.typewriter-page .tw-status-tag {
   font-family: var(--mono);
 }
 
@@ -1111,12 +1105,15 @@ body {
   right: 24px;
   z-index: 20;
   padding: 8px 16px;
-  background: linear-gradient(180deg, rgba(32, 31, 36, 0.92) 0%, rgba(16, 16, 19, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(46, 36, 26, 0.94) 0%, rgba(20, 15, 11, 0.96) 100%);
   color: var(--paper-light);
-  border: 1px solid rgba(244, 241, 234, 0.34);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(224, 181, 124, 0.52);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 236, 196, 0.16);
   border-radius: 6px;
   font-size: 0.88rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
   cursor: pointer;
   transition:
@@ -1127,10 +1124,12 @@ body {
 }
 
 .tw-return-lobby-btn:hover {
-  background: linear-gradient(180deg, rgba(48, 46, 54, 0.96) 0%, rgba(24, 23, 28, 0.98) 100%);
-  border-color: rgba(244, 241, 234, 0.78);
+  background: linear-gradient(180deg, rgba(72, 54, 36, 0.98) 0%, rgba(32, 23, 16, 0.98) 100%);
+  border-color: rgba(255, 224, 152, 0.9);
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(255, 212, 125, 0.24);
 }
 
 .tw-return-lobby-btn:active {
@@ -1241,7 +1240,6 @@ body {
   flex-shrink: 0;
 }
 
-/* 打字機按鍵熱區：取消任何外框/光暈/陰影，僅保留游標與火花 */
 .tw-key-box {
   position: absolute;
   z-index: 9;
@@ -1267,24 +1265,17 @@ body {
 .tw-paper-scroll {
   position: relative;
   z-index: 12;
-  margin: 12.5% auto 6%;
-  width: 66%;
-  height: 76%;
+  margin: 12% auto 5%;
+  width: min(68%, 590px);
+  height: 78%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 8px 14px;
-  color: #181512;
-  font-size: clamp(0.88rem, 1.22vw, 1.02rem);
-  line-height: 1.85;
-  letter-spacing: 0.02em;
-  white-space: pre-wrap;
-  word-break: break-word;
+  padding: 6px 12px 6px 1.1em;
   background: transparent;
   border: none;
   box-shadow: none;
-  text-shadow: 0 1px 1px rgba(245, 238, 220, 0.72);
   scrollbar-width: thin;
-  scrollbar-color: rgba(45, 36, 26, 0.38) transparent;
+  scrollbar-color: rgba(23, 20, 17, 0.35) transparent;
 }
 
 .tw-paper-scroll::-webkit-scrollbar {
@@ -1296,21 +1287,43 @@ body {
 }
 
 .tw-paper-scroll::-webkit-scrollbar-thumb {
-  background: rgba(45, 36, 26, 0.35);
+  background: rgba(23, 20, 17, 0.32);
   border-radius: 4px;
 }
 
-.tw-paper-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 36, 26, 0.56);
+#twTypedText {
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-size: clamp(0.86rem, 1.1vw, 0.96rem);
+  font-weight: 700;
+  line-height: 1.78;
+  letter-spacing: 0.03em;
+  color: #171411;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-shadow: 0 1px 0 rgba(248, 241, 224, 0.45);
+}
+
+.tw-red-key {
+  color: #c62828;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.5);
+}
+
+.tw-feature-tag {
+  color: #7c4d12;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-shadow: none;
 }
 
 .tw-cursor {
   display: inline-block;
-  width: 0.58em;
-  height: 1.12em;
+  width: 0.52em;
+  height: 1.05em;
   vertical-align: text-bottom;
-  background-color: #181614;
-  box-shadow: 0 0 6px rgba(24, 22, 20, 0.35);
+  background-color: #171411;
+  box-shadow: none;
   margin-left: 2px;
   animation: blinkCursor 550ms steps(1, end) infinite;
 }
@@ -1325,18 +1338,75 @@ body {
 }
 
 .tw-result-line {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(24, 21, 18, 0.22);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  color: var(--accent-crimson);
-  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.65);
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(23, 20, 17, 0.25);
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  font-size: clamp(0.82rem, 1.05vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #b71c1c;
+  text-shadow: none;
 }
 
 .tw-result-line.is-ok {
-  color: var(--accent-green);
-  font-weight: 700;
+  color: #1b5e20;
+}
+
+/* =========================================
+   四、模式確認畫面：共用底圖 + 頭頂空框顯示劇情名稱
+   ========================================= */
+.mode-confirm-screen {
+  display: none;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #19120c;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  z-index: 25;
+}
+
+.mode-confirm-screen.is-active {
+  display: block;
+}
+
+.top-frame-story-badge {
+  position: absolute;
+  left: 50%;
+  top: 15.2%;
+  transform: translate(-50%, -50%);
+  width: min(34vw, 440px);
+  min-height: clamp(44px, 6.2vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.top-frame-story-badge #confirmedStoryName {
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1.15rem, 2.5vw, 2.25rem);
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  color: #f3d28a;
+  background: linear-gradient(180deg, #fff1c2 0%, #e4b663 52%, #b68334 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(36, 18, 6, 0.95))
+    drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
+}
+
+@supports not (-webkit-background-clip: text) {
+  .top-frame-story-badge #confirmedStoryName {
+    color: #ecc372;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1357,6 +1427,11 @@ body {
   .badge-detail-panel {
     min-height: 180px;
     padding: 14px 16px;
+  }
+
+  .tw-paper-scroll {
+    width: 86%;
+    padding: 4px 8px 4px 1em;
   }
 }
 
